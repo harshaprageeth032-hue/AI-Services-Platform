@@ -4,19 +4,25 @@ require 'includes/lib.php';
 
 if (user()) redirect('dashboard.php');
 
+// Keep previous email and role after failed login
+$oldEmail = '';
+$oldRole = 'Freelancer';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
 
+    $oldEmail = trim($_POST['email'] ?? '');
+    $oldRole = $_POST['role'] ?? 'Freelancer';
+
     if (login(
-        $_POST['role'] ?? '',
-        trim($_POST['email'] ?? ''),
+        $oldRole,
+        $oldEmail,
         $_POST['password'] ?? ''
     )) {
         redirect('dashboard.php');
     }
 
     flash('Invalid e-mail, password or role.', 'err');
-    redirect('login.php');
 }
 ?>
 <!DOCTYPE html>
@@ -121,11 +127,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="auth-input-wrap">
                     <span class="auth-input-icon">◈</span>
+
                     <select id="role" name="role" required>
-                        <option value="Freelancer">Freelancer</option>
-                        <option value="Client">Client</option>
-                        <option value="Admin">Admin</option>
-                        <option value="Manager">Manager</option>
+                        <option value="Freelancer"
+                            <?= $oldRole === 'Freelancer' ? 'selected' : '' ?>>
+                            Freelancer
+                        </option>
+
+                        <option value="Client"
+                            <?= $oldRole === 'Client' ? 'selected' : '' ?>>
+                            Client
+                        </option>
+
+                        <option value="Admin"
+                            <?= $oldRole === 'Admin' ? 'selected' : '' ?>>
+                            Admin
+                        </option>
+
+                        <option value="Manager"
+                            <?= $oldRole === 'Manager' ? 'selected' : '' ?>>
+                            Manager
+                        </option>
                     </select>
                 </div>
 
@@ -133,11 +155,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="auth-input-wrap">
                     <span class="auth-input-icon">✉</span>
+
                     <input
                         id="email"
                         type="email"
                         name="email"
                         placeholder="you@example.com"
+                        value="<?= h($oldEmail) ?>"
                         autocomplete="username"
                         required
                     >
