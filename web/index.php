@@ -573,6 +573,7 @@ a {
 <body>
 
 <!-- NAVIGATION -->
+
 <header class="navbar">
     <div class="container nav-inner">
 
@@ -611,7 +612,9 @@ a {
     </div>
 </header>
 
+
 <!-- HERO SECTION -->
+
 <section class="hero">
     <div class="container hero-grid">
 
@@ -660,7 +663,10 @@ a {
             </div>
 
         </div>
+
+
         <!-- HERO VISUAL -->
+
         <div class="hero-visual">
 
             <div class="float-card float-one">
@@ -721,7 +727,10 @@ a {
 
     </div>
 </section>
+
+
 <!-- FEATURES -->
+
 <section class="section" id="features">
 
     <div class="container">
@@ -774,15 +783,18 @@ a {
                 <div class="feature-icon">▤</div>
 
                 <h3>Track Your Work</h3>
+
                 <p>
                     Keep track of your projects and
                     monitor your work progress.
                 </p>
             </div>
+
             <div class="feature-card">
                 <div class="feature-icon">◈</div>
 
                 <h3>Secure Accounts</h3>
+
                 <p>
                     Access your personal workspace through
                     secure account authentication.
@@ -805,7 +817,9 @@ a {
     </div>
 </section>
 
+
 <!-- HOW IT WORKS -->
+
 <section class="section how-section" id="how-it-works">
 
     <div class="container">
@@ -858,6 +872,9 @@ a {
 
     </div>
 </section>
+
+
+<!-- ABOUT -->
 
 <section class="section" id="about">
 
@@ -939,5 +956,4 @@ a {
 
 </body>
 </html>
-
 
