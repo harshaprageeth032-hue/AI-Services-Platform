@@ -159,3 +159,7 @@ It exercises the functions, views and procedures and runs the full workflow: reg
 ## Licence and context
 
 This is a university coursework project, provided for learning purposes.
+
+---
+**Report Link:** [AI Freelance Hub Report](https://drive.google.com/file/d/1JB1O3afBN9C4eSxQXtNbjLuwgJtP2KNx/view?usp=sharing)  
+**Added by:** Shiran Wickramasinghe (27109114)
